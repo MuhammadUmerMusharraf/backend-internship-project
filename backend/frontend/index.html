@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Internship Backend Development Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Inter, Arial, sans-serif;
+        }
+        
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+        
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+            color: white;
+            padding: 26px 0 34px;
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+            box-shadow: 0 12px 30px rgba(59, 130, 246, 0.18);
+        }
+        
+        .hero-inner {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .hero-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            backdrop-filter: blur(8px);
+        }
+        
+        .hero h1 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+        
+        .hero p {
+            opacity: 0.92;
+            font-size: 17px;
+        }
+        
+        .status-badge {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-weight: 700;
+            min-width: 220px;
+            text-align: center;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+        }
+        
+        .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .stats {
+            margin-top: 28px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 22px;
+            padding: 24px 22px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .stat-card.blue {
+            border-color: #c7d2fe;
+        }
+        
+        .stat-card.green {
+            border-color: #bbf7d0;
+        }
+        
+        .stat-card.orange {
+            border-color: #fed7aa;
+        }
+        
+        .stat-card.purple {
+            border-color: #e9d5ff;
+        }
+        
+        .stat-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+        
+        .stat-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .blue .stat-icon {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        
+        .green .stat-icon {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        
+        .orange .stat-icon {
+            background: #ffedd5;
+            color: #ea580c;
+        }
+        
+        .purple .stat-icon {
+            background: #f3e8ff;
+            color: #7c3aed;
+        }
+        
+        .stat-value {
+            font-size: 38px;
+            font-weight: 800;
+        }
+        
+        .blue .stat-value {
+            color: #2563eb;
+        }
+        
+        .green .stat-value {
+            color: #16a34a;
+        }
+        
+        .orange .stat-value {
+            color: #ea580c;
+        }
+        
+        .purple .stat-value {
+            color: #7c3aed;
+        }
+        
+        .stat-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        
+        .stat-sub {
+            color: #6b7280;
+            font-size: 15px;
+        }
+        
+        .panel {
+            background: white;
+            border-radius: 24px;
+            padding: 26px;
+            margin-top: 24px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .panel-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: #111827;
+        }
+        
+        .panel-sub {
+            color: #6b7280;
+            margin-bottom: 22px;
+            font-size: 15px;
+        }
+        
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            font-weight: 800;
+            font-size: 20px;
+        }
+        
+        .form-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #8b5cf6, #4f46e5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 170px;
+            gap: 18px;
+            align-items: end;
+        }
+        
+        .field label {
+            display: block;
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        
+        .field input {
+            width: 100%;
+            padding: 16px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 16px;
+            background: #f8fafc;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s ease;
+        }
+        
+        .field input:focus {
+            border-color: #6366f1;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+        }
+        
+        .add-btn,
+        .action-btn {
+            border: none;
+            border-radius: 16px;
+            padding: 15px 18px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+        
+        .add-btn {
+            background: linear-gradient(135deg, #6d28d9, #2563eb);
+            color: white;
+            box-shadow: 0 10px 22px rgba(79, 70, 229, 0.24);
+        }
+        
+        .add-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+        
+        .task-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        
+        .task-section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 800;
+        }
+        
+        .task-section-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            background: #ede9fe;
+            color: #7c3aed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .sort-box {
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 14px;
+            background: white;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .task-list {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .task-card {
+            background: white;
+            border-radius: 24px;
+            border: 1px solid #e5e7eb;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1.5fr 180px;
+            gap: 24px;
+            align-items: center;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .task-card.completed {
+            border-left: 6px solid #22c55e;
+            background: linear-gradient(180deg, #ffffff, #f0fdf4);
+        }
+        
+        .task-card.pending {
+            border-left: 6px solid #f59e0b;
+            background: linear-gradient(180deg, #ffffff, #fffaf0);
+        }
+        
+        .task-main {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+        
+        .task-round {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+        }
+        
+        .task-card.completed .task-round {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        
+        .task-card.pending .task-round {
+            background: #ffedd5;
+            color: #ea580c;
+        }
+        
+        .task-info h3 {
+            font-size: 30px;
+            margin-bottom: 10px;
+            color: #111827;
+        }
+        
+        .task-info p {
+            font-size: 18px;
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+        
+        .meta-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+        
+        .badge.completed {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .badge.pending {
+            background: #ffedd5;
+            color: #9a3412;
+        }
+        
+        .task-date {
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .task-actions {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .action-btn.complete {
+            background: white;
+            color: #2563eb;
+            border: 2px solid #93c5fd;
+        }
+        
+        .action-btn.complete:hover {
+            background: #eff6ff;
+        }
+        
+        .action-btn.done {
+            background: white;
+            color: #16a34a;
+            border: 2px solid #86efac;
+        }
+        
+        .action-btn.done:hover {
+            background: #f0fdf4;
+        }
+        
+        .action-btn.delete {
+            background: white;
+            color: #dc2626;
+            border: 2px solid #fca5a5;
+        }
+        
+        .action-btn.delete:hover {
+            background: #fef2f2;
+        }
+        
+        .empty-box {
+            border: 2px dashed #cbd5e1;
+            border-radius: 24px;
+            background: #fafcff;
+            padding: 50px 20px;
+            text-align: center;
+            color: #64748b;
+        }
+        
+        .empty-box .icon {
+            font-size: 46px;
+            margin-bottom: 16px;
+        }
+        
+        .footer-note {
+            margin-top: 24px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 22px;
+            padding: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+        }
+        
+        .footer-left {
+            font-weight: 700;
+            color: #374151;
+        }
+        
+        .footer-right {
+            padding: 12px 18px;
+            border: 1px solid #c4b5fd;
+            border-radius: 14px;
+            color: #6d28d9;
+            font-weight: 700;
+            background: #faf5ff;
+        }
+        
+        @media (max-width: 980px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .task-card {
+                grid-template-columns: 1fr;
+            }
+            .task-actions {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            .task-actions {
+                grid-template-columns: 1fr;
+            }
+            .task-info h3 {
+                font-size: 24px;
+            }
+            .task-info p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-left">
+                <div class="hero-icon">📋</div>
+                <div>
+                    <h1>Internship Backend Development Project</h1>
+                    <p>Task Management Application</p>
+                </div>
+            </div>
+            <div class="status-badge"><span class="dot"></span>Backend Connected</div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat-card blue">
+                <div class="stat-top">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-value" id="totalTasks">0</div>
+                </div>
+                <div class="stat-title">Total Tasks</div>
+                <div class="stat-sub">All tasks in system</div>
+            </div>
+
+            <div class="stat-card green">
+                <div class="stat-top">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" id="completedTasks">0</div>
+                </div>
+                <div class="stat-title">Completed</div>
+                <div class="stat-sub">Tasks completed</div>
+            </div>
+
+            <div class="stat-card orange">
+                <div class="stat-top">
+                    <div class="stat-icon">⏰</div>
+                    <div class="stat-value" id="pendingTasks">0</div>
+                </div>
+                <div class="stat-title">Pending</div>
+                <div class="stat-sub">Tasks pending</div>
+            </div>
+
+            <div class="stat-card purple">
+                <div class="stat-top">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-value" id="completionRate">0%</div>
+                </div>
+                <div class="stat-title">Completion Rate</div>
+                <div class="stat-sub">Keep it up!</div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="form-header">
+                <div class="form-badge">＋</div>
+                <div>Add New Task</div>
+            </div>
+            <div class="panel-sub">Create and manage tasks through your connected backend API.</div>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="title">Task Title</label>
+                    <input type="text" id="title" placeholder="Enter task title..." />
+                </div>
+
+                <div class="field">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" placeholder="Enter task description..." />
+                </div>
+
+                <button class="add-btn" onclick="addTask()">➤ Add Task</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="task-section-header">
+                <div class="task-section-title">
+                    <div class="task-section-icon">🗂</div>
+                    <div>Your Tasks</div>
+                </div>
+
+                <select class="sort-box" id="sortSelect" onchange="fetchTasks()">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+        </select>
+            </div>
+
+            <div id="taskList" class="task-list"></div>
+        </div>
+
+        <div class="footer-note">
+            <div class="footer-left">Built with ❤️ using Node.js, Express.js & Vanilla JavaScript</div>
+            <div class="footer-right">API: http://localhost:5000</div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:5000/api/tasks";
+
+        function formatDate() {
+            const now = new Date();
+            return now.toLocaleDateString() + " • " + now.toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit",
+            });
+        }
+
+        function updateStats(tasks) {
+            const total = tasks.length;
+            const completed = tasks.filter(task => task.completed).length;
+            const pending = total - completed;
+            const rate = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+            document.getElementById("totalTasks").textContent = total;
+            document.getElementById("completedTasks").textContent = completed;
+            document.getElementById("pendingTasks").textContent = pending;
+            document.getElementById("completionRate").textContent = rate + "%";
+        }
+
+        async function fetchTasks() {
+            const res = await fetch(API_URL);
+            let tasks = await res.json();
+
+            const sortValue = document.getElementById("sortSelect").value;
+            if (sortValue === "newest") {
+                tasks = [...tasks].reverse();
+            }
+
+            updateStats(tasks);
+
+            const taskList = document.getElementById("taskList");
+            taskList.innerHTML = "";
+
+            if (tasks.length === 0) {
+                taskList.innerHTML = `
+          <div class="empty-box">
+            <div class="icon">📝</div>
+            <h3>No tasks available</h3>
+            <p>Add your first task above to get started.</p>
+          </div>
+        `;
+                return;
+            }
+
+            tasks.forEach(task => {
+                const card = document.createElement("div");
+                card.className = `task-card ${task.completed ? "completed" : "pending"}`;
+
+                card.innerHTML = `
+          <div class="task-main">
+            <div class="task-round">${task.completed ? "✓" : "⏰"}</div>
+            <div class="task-info">
+              <h3>${task.title}</h3>
+              <p>${task.description}</p>
+              <div class="meta-row">
+                <span class="badge ${task.completed ? "completed" : "pending"}">
+                  ${task.completed ? "Completed" : "Pending"}
+                </span>
+                <span class="task-date">${formatDate()}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="task-actions">
+            <button class="action-btn ${task.completed ? "done" : "complete"}"
+              onclick="toggleTask(${task.id}, ${task.completed})">
+              ${task.completed ? "✓ Completed" : "✓ Complete"}
+            </button>
+            <button class="action-btn delete" onclick="deleteTask(${task.id})">
+              🗑 Delete
+            </button>
+          </div>
+        `;
+
+                taskList.appendChild(card);
+            });
+        }
+
+        async function addTask() {
+            const titleInput = document.getElementById("title");
+            const descriptionInput = document.getElementById("description");
+
+            const title = titleInput.value.trim();
+            const description = descriptionInput.value.trim();
+
+            if (!title || !description) {
+                alert("Please fill in both title and description.");
+                return;
+            }
+
+            await fetch(API_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    title,
+                    description
+                })
+            });
+
+            titleInput.value = "";
+            descriptionInput.value = "";
+            fetchTasks();
+        }
+
+        async function toggleTask(id, completed) {
+            await fetch(`${API_URL}/${id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    completed: !completed
+                })
+            });
+
+            fetchTasks();
+        }
+
+        async function deleteTask(id) {
+            await fetch(`${API_URL}/${id}`, {
+                method: "DELETE"
+            });
+
+            fetchTasks();
+        }
+
+        fetchTasks();
+    </script>
+</body>
+
+</html>
